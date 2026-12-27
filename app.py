@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 from google import genai
 from pypdf import PdfReader
@@ -7,8 +8,7 @@ st.set_page_config(page_title="Document Q&A Chatbot", page_icon="📄")
 st.title("📄 Document Q&A Chatbot")
 st.write("Kontihi PDF upload kara ani tyatun prashna vichara!")
 
-# API Key setup
-import os
+# API Key setup (Secrets madhun gheil)
 API_KEY = st.secrets.get("GEMINI_API_KEY", os.getenv("GEMINI_API_KEY"))
 client = genai.Client(api_key=API_KEY)
 
@@ -45,17 +45,16 @@ if uploaded_file is not None:
             st.markdown(question)
 
         # AI kade prompt pathva
-                prompt = f"""
-        You are a helpful AI assistant. Use the provided document to answer the user's request.
-        If the user asks you to solve questions, write code, or explain topics from the document,
-        you may use your own knowledge to give a complete, detailed answer.
+        prompt = f"""
+You are a helpful AI assistant. Use the provided document to answer the user's request.
+If the user asks you to solve questions, write code, or explain topics from the document,
+you may use your own knowledge to give a complete, detailed answer.
 
-        Document:
-        {pdf_text}
+Document:
+{pdf_text}
 
-        Question: {question}
-        """
-
+Question: {question}
+"""
 
         with st.chat_message("assistant"):
             with st.spinner("Shodhat ahe..."):

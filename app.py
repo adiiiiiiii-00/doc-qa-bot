@@ -45,15 +45,17 @@ if uploaded_file is not None:
             st.markdown(question)
 
         # AI kade prompt pathva
-        prompt = f"""
-        Answer the question using ONLY the provided document text.
-        If the answer is not in the document, say "I could not find this in the document."
+                prompt = f"""
+        You are a helpful AI assistant. Use the provided document to answer the user's request.
+        If the user asks you to solve questions, write code, or explain topics from the document,
+        you may use your own knowledge to give a complete, detailed answer.
 
         Document:
         {pdf_text}
 
         Question: {question}
         """
+
 
         with st.chat_message("assistant"):
             with st.spinner("Shodhat ahe..."):
